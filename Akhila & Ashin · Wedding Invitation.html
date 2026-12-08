@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akhila &amp; Ashin · Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<style>
+:root{--wine:#6e1330;--wine2:#8a2142;--rose:#fbf1f2;--gold:#b8923f;--ink:#3a2a2e;color-scheme:light;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font-family:Jost,system-ui,sans-serif;font-weight:300;overflow-x:hidden}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}.script{font-family:'Pinyon Script','Snell Roundhand',cursive}
+.gold{background:linear-gradient(100deg,#9c7628 20%,#f3dc92 45%,#b8923f 55%,#8d6a22 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 6s linear infinite}
+@keyframes shim{to{background-position:-250% 0}}
+.pill{display:inline-block;background:#f3dfe3;color:var(--wine);letter-spacing:.3em;font-size:.72rem;font-weight:500;padding:.7rem 1.4rem;border-radius:999px}
+.rev{opacity:0;transform:translateY(28px);transition:all 1s cubic-bezier(.2,.7,.2,1)}.rev.in{opacity:1;transform:none}
+.petal{position:fixed;top:-30px;width:13px;height:17px;background:#c97b92;border-radius:80% 0 80% 0;opacity:.55;pointer-events:none;z-index:5;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+.btn{display:block;text-align:center;padding:.95rem 1.5rem;border-radius:999px;background:var(--wine2);color:#fff;font-size:1rem;letter-spacing:.06em;border:1.5px solid var(--wine2);cursor:pointer;text-decoration:none;width:100%}
+.btn.o{background:transparent;color:var(--wine)}
+.fld{width:100%;padding:.9rem 1.1rem;background:var(--rose);border:1px solid #f0d5da;border-radius:1rem;font:inherit;color:var(--ink);box-sizing:border-box}
+.lbl{display:block;font-size:.75rem;letter-spacing:.25em;color:#7b6a6e;margin:1rem 0 .4rem}
+.arch{width:78%;max-width:300px;margin:0 auto;aspect-ratio:3/4;border-radius:999px 999px 24px 24px;border:6px solid #fff;box-shadow:0 0 0 1px #f0d5da,0 20px 40px -20px rgba(110,19,48,.4);background:linear-gradient(160deg,#f6e3e6,#e8c3cb);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--wine)}
+.fab{position:fixed;right:16px;z-index:40;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 20px -6px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.7);cursor:pointer;text-decoration:none}
+.hero{background:radial-gradient(circle at 50% 30%,#8a2142,#4a0d20 80%)}
+.cover{transition:opacity 1s,transform 1s}.cover.out{opacity:0;transform:scale(1.06);pointer-events:none}
+</style></head>
+<body><div id="root"></div>
+<script>
+"use strict";
+const { useState, useEffect, useRef } = React;
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const C = {
+    bride: "Akhila Treesa Sojan", groom: "Ashin Kurian",
+    brideP: "Sojan Francis & Mini Sojan", groomP: "K. Kurian & Mariamma Kurian",
+    dateISO: "2027-01-18T10:00:00+05:30", dateText: "Monday, 18 January 2027", short: "18 · 01 · 2027",
+    time: "10:00 AM Onwards", rsvpBy: "January 10, 2027",
+    venue: "St. Antony’s Church", addr: "St. Antony’s Church, Puthupally, Kottayam, Kerala",
+    contact: "+91 00000 00000", whatsapp: "910000000000", email: "ashin2k16@gmail.com"
+};
+const q = encodeURIComponent("St Antony Church Puthupally Kottayam Kerala");
+const Cross = ({ s = 60, c }) => React.createElement("svg", { width: s, height: s, viewBox: "0 0 60 60" },
+    React.createElement("defs", null,
+        React.createElement("linearGradient", { id: "g", x1: "0", y1: "0", x2: "1", y2: "1" },
+            React.createElement("stop", { offset: "0", stopColor: "#8d6a22" }),
+            React.createElement("stop", { offset: ".5", stopColor: "#f3dc92" }),
+            React.createElement("stop", { offset: "1", stopColor: "#a98230" }))),
+    React.createElement("path", { d: "M26 4h8v18h18v8H34v26h-8V30H8v-8h18z", fill: c || "url(#g)" }));
+const Mono = ({ s = 120 }) => React.createElement("div", { style: { width: s, height: s, border: "1.5px solid #d9b660", borderRadius: "50%" }, className: "flex flex-col items-center justify-center mx-auto" },
+    React.createElement("div", { className: "serif gold", style: { fontSize: s * .3, fontWeight: 600 } },
+        "A",
+        React.createElement("span", { style: { fontSize: s * .14 } }, " \u2720 "),
+        "A"),
+    React.createElement("div", { style: { fontSize: s * .075, letterSpacing: ".2em", color: "#d9b660" } }, C.short));
+const Div = () => React.createElement("div", { className: "flex items-center justify-center gap-4 my-5" },
+    React.createElement("i", { className: "h-px w-20 bg-[#e8c3cb]" }),
+    React.createElement("span", { className: "text-[#e3a9b6]" }, "\u2665"),
+    React.createElement("i", { className: "h-px w-20 bg-[#e8c3cb]" }));
+function Rev({ children, className = "" }) { const r = useRef(); useEffect(() => { const o = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add("in")), { threshold: .12 }); o.observe(r.current); return () => o.disconnect(); }, []); return React.createElement("div", { ref: r, className: "rev " + className }, children); }
+const Head = ({ pill, title, sub }) => React.createElement("div", { className: "text-center" },
+    React.createElement("span", { className: "pill" }, pill),
+    React.createElement("h2", { className: "serif text-4xl mt-5 mb-2", style: { color: "#2d1a1f" } }, title),
+    sub && React.createElement("p", { className: "text-[#7b6a6e] text-lg px-2" }, sub),
+    React.createElement(Div, null));
+function Petals() { const p = useRef([...Array(14)].map(() => ({ l: Math.random() * 100, d: 12 + Math.random() * 12, t: -Math.random() * 20, s: .6 + Math.random() * .9 }))); return p.current.map((x, i) => React.createElement("i", { key: i, className: "petal", style: { left: x.l + "%", animationDuration: x.d + "s", animationDelay: x.t + "s", transform: `scale(${x.s})` } })); }
+function useMusic() {
+    const ctx = useRef(), gain = useRef(), [on, setOn] = useState(false);
+    const start = () => {
+        try {
+            if (!ctx.current) {
+                const a = new (window.AudioContext || window.webkitAudioContext)();
+                const g = a.createGain();
+                g.gain.value = 0;
+                g.connect(a.destination);
+                ctx.current = a;
+                gain.current = g;
+                const n = [261.6, 329.6, 392, 523.3, 392, 329.6, 293.7, 349.2, 440, 587.3, 440, 349.2];
+                let i = 0;
+                setInterval(() => { const o = a.createOscillator(), e = a.createGain(); o.frequency.value = n[i++ % n.length]; e.gain.setValueAtTime(0, a.currentTime); e.gain.linearRampToValueAtTime(.5, a.currentTime + .1); e.gain.exponentialRampToValueAtTime(.001, a.currentTime + 2.4); o.connect(e); e.connect(g); o.start(); o.stop(a.currentTime + 2.5); }, 900);
+            }
+            ctx.current.resume();
+            gain.current.gain.linearRampToValueAtTime(.12, ctx.current.currentTime + 2);
+            setOn(true);
+        }
+        catch (e) { }
+    };
+    const stop = () => { gain.current.gain.linearRampToValueAtTime(0, ctx.current.currentTime + .5); setOn(false); };
+    return { on, start, toggle: () => on ? stop() : start() };
+}
+function Cover({ onOpen }) {
+    const [out, setOut] = useState(false);
+    return React.createElement("div", { className: "cover hero fixed inset-0 z-50 flex items-center justify-center p-6 text-center text-white " + (out ? "out" : "") },
+        React.createElement("div", { className: "max-w-md" },
+            React.createElement(Cross, { s: 80 }),
+            React.createElement("p", { className: "serif italic text-xl mt-4" }, "By the grace of God and with the blessings of our families"),
+            React.createElement("h1", { className: "serif text-2xl tracking-[.18em] mt-8" }, "AKHILA TREESA SOJAN"),
+            React.createElement("div", { className: "script text-4xl text-[#e6c878]" }, "&"),
+            React.createElement("h1", { className: "serif text-2xl tracking-[.18em]" }, "ASHIN KURIAN"),
+            React.createElement("p", { className: "serif italic text-lg mt-6 opacity-90" }, "\u201CRequest the pleasure of your presence and blessings as we celebrate the beginning of our journey together.\u201D"),
+            React.createElement("button", { className: "btn mt-9", style: { background: "#d9b660", borderColor: "#d9b660", color: "#3a1a10", letterSpacing: ".25em", fontWeight: 500 }, onClick: () => { setOut(true); onOpen(); window.scrollTo(0, 0); } }, "OPEN INVITATION")));
+}
+function Count() {
+    const t = new Date(C.dateISO).getTime();
+    const [n, setN] = useState(Date.now());
+    useEffect(() => { const i = setInterval(() => setN(Date.now()), 1000); return () => clearInterval(i); }, []);
+    const d = Math.max(0, t - n);
+    const v = [["Days", Math.floor(d / 864e5)], ["Hrs", Math.floor(d / 36e5) % 24], ["Mins", Math.floor(d / 6e4) % 60], ["Secs", Math.floor(d / 1e3) % 60]];
+    return React.createElement("div", { className: "flex gap-2 justify-center items-center" }, v.map(([l, x], i) => React.createElement(React.Fragment, { key: l },
+        React.createElement("div", { className: "rounded-2xl py-4 w-[22%] text-center", style: { background: "rgba(255,255,255,.14)", border: "1px solid rgba(255,255,255,.25)" } },
+            React.createElement("div", { className: "serif text-4xl" }, String(x).padStart(2, "0")),
+            React.createElement("div", { className: "text-xs tracking-[.2em] uppercase mt-1" }, l)),
+        i < 3 && React.createElement("span", { className: "opacity-50" }, ":"))));
+}
+const wa = (t) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;
+function Greet() {
+    const [n, setN] = useState(""), [m, setM] = useState("");
+    const chips = ["Congratulations! 💐", "Wishing you a lifetime of love", "Here’s to love & laughter 🥂", "God bless you both 🙏"];
+    return React.createElement("div", { className: "bg-white rounded-[2rem] p-6 border border-[#f0d5da] shadow-lg" },
+        React.createElement("label", { className: "lbl", style: { marginTop: 0 } }, "YOUR NAME"),
+        React.createElement("input", { className: "fld", placeholder: "Full name", value: n, onChange: e => setN(e.target.value) }),
+        React.createElement("label", { className: "lbl" }, "YOUR WISHES"),
+        React.createElement("div", { className: "flex flex-wrap gap-2 mb-3" }, chips.map(c => React.createElement("button", { key: c, onClick: () => setM(c), className: "px-4 py-2 rounded-full border border-[#f0d5da] bg-[#fbf1f2] text-[var(--wine)] text-sm" }, c))),
+        React.createElement("textarea", { className: "fld", rows: "4", placeholder: "Write your wishes\u2026", value: m, onChange: e => setM(e.target.value) }),
+        React.createElement("a", { className: "btn mt-5", style: { opacity: n && m ? 1 : .4, pointerEvents: n && m ? "auto" : "none" }, target: "_blank", rel: "noopener", href: wa(`Wishes for Akhila & Ashin 💐\nFrom: ${n}\n${m}`) }, "Send Wishes on WhatsApp"));
+}
+function Rsvp() {
+    const [f, setF] = useState({ n: "", e: "", a: "yes", g: "1", m: "" });
+    const set = k => e => setF({ ...f, [k]: e.target.value });
+    const ok = f.n.trim().length > 1;
+    const txt = `Wedding RSVP – Akhila & Ashin (18 Jan 2027)\nName: ${f.n}${f.e ? "\nEmail: " + f.e : ""}\nResponse: ${f.a === "yes" ? "Joyfully accept" : "Regretfully decline"}\nGuests: ${f.g}\nMessage: ${f.m || "—"}`;
+    const dis = { opacity: ok ? 1 : .4, pointerEvents: ok ? "auto" : "none" };
+    return React.createElement("div", { className: "bg-white rounded-[2rem] p-6 border border-[#f0d5da] shadow-lg" },
+        React.createElement("p", { className: "text-center text-[var(--wine)] tracking-wider" },
+            "Kindly respond by ",
+            C.rsvpBy),
+        React.createElement("label", { className: "lbl" }, "YOUR NAME"),
+        React.createElement("input", { className: "fld", placeholder: "Full name", value: f.n, onChange: set("n") }),
+        React.createElement("label", { className: "lbl" }, "EMAIL (OPTIONAL)"),
+        React.createElement("input", { className: "fld", placeholder: "you@example.com", value: f.e, onChange: set("e") }),
+        React.createElement("label", { className: "lbl" }, "WILL YOU ATTEND?"),
+        React.createElement("div", { className: "grid grid-cols-2 gap-3" }, [["yes", "Joyfully Accept"], ["no", "Regretfully Decline"]].map(([v, l]) => React.createElement("button", { key: v, onClick: () => setF({ ...f, a: v }), className: "py-4 rounded-2xl border", style: f.a === v ? { background: "var(--wine)", color: "#fff", borderColor: "var(--wine)" } : { background: "var(--rose)", borderColor: "#f0d5da" } }, l))),
+        React.createElement("label", { className: "lbl" }, "NUMBER OF GUESTS (INCLUDING YOURSELF)"),
+        React.createElement("select", { className: "fld", value: f.g, onChange: set("g") }, [1, 2, 3, 4, 5, 6, 7, 8].map(i => React.createElement("option", { key: i, value: i }, i === 1 ? "Just me" : i))),
+        React.createElement("label", { className: "lbl" }, "MESSAGE (OPTIONAL)"),
+        React.createElement("textarea", { className: "fld", rows: "3", placeholder: "Leave a note for the couple", value: f.m, onChange: set("m") }),
+        React.createElement("a", { className: "btn mt-5", style: dis, target: "_blank", rel: "noopener", href: wa(txt) }, "Send RSVP on WhatsApp"),
+        React.createElement("a", { className: "btn o mt-3", style: dis, href: `mailto:${C.email}?subject=${encodeURIComponent("Wedding RSVP – " + f.n)}&body=${encodeURIComponent(txt)}` }, "Send RSVP by Email"));
+}
+const Row = ({ i, l, v }) => React.createElement("div", { className: "flex items-center gap-4 my-4" },
+    React.createElement("div", { className: "w-14 h-14 rounded-2xl bg-[var(--rose)] flex items-center justify-center text-xl" }, i),
+    React.createElement("div", null,
+        React.createElement("div", { className: "text-xs tracking-[.25em] text-[#7b6a6e]" }, l),
+        React.createElement("div", { className: "serif text-xl font-semibold" }, v)));
+const Sec = ({ id, bg, children }) => React.createElement("section", { id: id, className: "px-5 py-16", style: { background: bg || "#fff" } },
+    React.createElement("div", { className: "max-w-xl mx-auto" }, children));
+function App() {
+    const m = useMusic();
+    const [open, setOpen] = useState(false), [menu, setMenu] = useState(false), [sc, setSc] = useState(false);
+    useEffect(() => { const f = () => setSc(scrollY > 60); addEventListener("scroll", f); return () => removeEventListener("scroll", f); }, []);
+    const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Akhila & Ashin – Wedding")}&dates=20270118T043000Z/20270118T080000Z&location=${q}`;
+    const share = `https://wa.me/?text=${encodeURIComponent("You are warmly invited to Akhila & Ashin’s wedding 💍 " + location.href)}`;
+    const links = [["Home", "top"], ["The Couple", "couple"], ["When & Where", "where"], ["Wishes", "wishes"], ["RSVP", "rsvp"]];
+    return React.createElement(React.Fragment, null,
+        !open && React.createElement(Cover, { onOpen: () => { setOpen(true); m.start(); } }),
+        open && React.createElement(React.Fragment, null,
+            React.createElement(Petals, null),
+            React.createElement("header", { className: "fixed top-0 inset-x-0 z-40 flex items-center justify-between px-5 pb-3", style: { paddingTop: "calc(env(safe-area-inset-top,0px) + 12px)", background: sc ? "rgba(255,255,255,.96)" : "transparent", boxShadow: sc ? "0 6px 20px -10px rgba(110,19,48,.3)" : "none", transition: ".3s" } },
+                React.createElement("span", { className: "script text-4xl", style: { color: sc ? "var(--wine)" : "#fff" } }, "A & A"),
+                React.createElement("button", { "aria-label": "Menu", onClick: () => setMenu(!menu), className: "w-12 h-12 rounded-full border text-xl", style: { color: sc ? "var(--wine)" : "#fff", borderColor: sc ? "#f0d5da" : "rgba(255,255,255,.5)", background: sc ? "var(--rose)" : "rgba(255,255,255,.12)" } }, menu ? "✕" : "☰")),
+            menu && React.createElement("nav", { className: "fixed inset-0 z-30 bg-white pt-28 px-8" }, links.map(([l, id]) => React.createElement("a", { key: id, href: "#" + id, onClick: () => setMenu(false), className: "block serif text-3xl py-3 border-b border-[#f0d5da]", style: { color: "var(--wine)" } }, l))),
+            React.createElement("section", { id: "top", className: "hero text-white text-center min-h-screen flex flex-col justify-center px-6 pt-24 pb-16" },
+                React.createElement(Mono, { s: 130 }),
+                React.createElement("p", { className: "mt-8 tracking-[.4em] text-sm" }, "WEDDING INVITATION"),
+                React.createElement("h1", { className: "script text-7xl mt-4 leading-[1.05]" },
+                    "Akhila",
+                    React.createElement("div", { className: "text-5xl opacity-80" }, "&"),
+                    "Ashin"),
+                React.createElement("div", { className: "flex items-center justify-center gap-3 my-5" },
+                    React.createElement("i", { className: "h-px w-20 bg-white/40" }),
+                    React.createElement("span", { className: "text-[#e3a9b6]" }, "\u2720"),
+                    React.createElement("i", { className: "h-px w-20 bg-white/40" })),
+                React.createElement("p", { className: "serif italic text-2xl tracking-wider" }, C.dateText),
+                React.createElement("div", { className: "grid grid-cols-2 gap-3 mt-8 max-w-md mx-auto w-full" },
+                    React.createElement("a", { href: "#where", className: "btn", style: { background: "var(--wine2)" } }, "View Details"),
+                    React.createElement("a", { href: "#couple", className: "btn o", style: { color: "#fff", borderColor: "#fff" } }, "Meet Us"))),
+            React.createElement("section", { className: "px-5 py-12 text-white text-center", style: { background: "linear-gradient(var(--wine),var(--wine2))" } },
+                React.createElement("p", { className: "tracking-[.35em] text-sm mb-6" }, "COUNTING DOWN TO THE CELEBRATION"),
+                React.createElement(Count, null),
+                React.createElement("div", { className: "max-w-xs mx-auto mt-7" },
+                    React.createElement("a", { className: "btn o", style: { color: "#fff", borderColor: "rgba(255,255,255,.6)" }, target: "_blank", rel: "noopener", href: gcal }, "Add to Calendar"))),
+            React.createElement(Sec, { id: "couple", bg: "#fff" },
+                React.createElement(Rev, null,
+                    React.createElement(Head, { pill: "MEET THE COUPLE", title: "Two Hearts, One Story" }),
+                    [["THE BRIDE", C.bride, "daughter of " + C.brideP, "A"], ["THE GROOM", C.groom, "son of " + C.groomP, "A"]].map(([r, n, p, i], k) => React.createElement("div", { key: r, className: "text-center" },
+                        k === 1 && React.createElement("div", { className: "script text-6xl my-6", style: { color: "#e8c3cb" } }, "&"),
+                        React.createElement("p", { className: "tracking-[.4em] text-sm", style: { color: "var(--wine)" } }, r),
+                        React.createElement("h3", { className: "script text-5xl my-2", style: { color: "var(--wine)" } }, n),
+                        React.createElement("p", { className: "text-[#7b6a6e] mb-6" }, p),
+                        React.createElement("div", { className: "arch" },
+                            React.createElement("div", { className: "serif text-7xl" }, i),
+                            React.createElement("div", { className: "text-xs tracking-[.3em] mt-2 opacity-70" }, "YOUR PHOTO HERE")))))),
+            React.createElement(Sec, { bg: "var(--rose)" },
+                React.createElement(Rev, null,
+                    React.createElement("div", { className: "text-center" },
+                        React.createElement("div", { className: "text-[var(--gold)] text-4xl" }, "\u2720"),
+                        React.createElement("p", { className: "script text-5xl my-3 leading-snug", style: { color: "var(--wine)" } }, "\u201CLove is patient, love is kind.\u201D"),
+                        React.createElement("p", { className: "tracking-[.35em] text-sm text-[#7b6a6e]" }, "1 CORINTHIANS 13:4")))),
+            React.createElement(Sec, { id: "where" },
+                React.createElement(Rev, null,
+                    React.createElement(Head, { pill: "SAVE THE DATE", title: "When & Where", sub: "With joy in our hearts, we invite you to our wedding ceremony." }),
+                    React.createElement("div", { className: "rounded-[2rem] overflow-hidden border border-[#f0d5da] shadow-xl" },
+                        React.createElement("div", { className: "hero py-14 flex justify-center" },
+                            React.createElement(Cross, { s: 90 })),
+                        React.createElement("div", { className: "p-6" },
+                            React.createElement("h3", { className: "script text-4xl", style: { color: "var(--wine)" } }, "Wedding Ceremony"),
+                            React.createElement("p", { className: "serif text-xl mt-2" },
+                                C.venue,
+                                ", Puthupally, Kerala"),
+                            React.createElement(Row, { i: "\uD83D\uDCC5", l: "DATE", v: C.dateText }),
+                            React.createElement(Row, { i: "\uD83D\uDD59", l: "TIME", v: C.time }),
+                            React.createElement(Row, { i: "\uD83D\uDCDE", l: "CONTACT", v: C.contact }),
+                            React.createElement("a", { className: "btn mt-6", target: "_blank", rel: "noopener", href: `https://www.google.com/maps/dir/?api=1&destination=${q}` }, "Directions"),
+                            React.createElement("a", { className: "btn o mt-3", target: "_blank", rel: "noopener", href: gcal }, "Add to Google Calendar"))),
+                    React.createElement("iframe", { title: "Map", loading: "lazy", className: "w-full h-64 mt-6 rounded-3xl border border-[#f0d5da]", src: `https://www.google.com/maps?q=${q}&output=embed` }))),
+            React.createElement(Sec, { id: "wishes", bg: "var(--rose)" },
+                React.createElement(Rev, null,
+                    React.createElement(Head, { pill: "SEND GREETINGS", title: "Wishes for the Couple", sub: "Leave a heartfelt wish for Akhila & Ashin." }),
+                    React.createElement(Greet, null))),
+            React.createElement(Sec, { id: "rsvp" },
+                React.createElement(Rev, null,
+                    React.createElement(Head, { pill: "RSVP", title: "Will You Join Us?", sub: "Kindly let us know if you\u2019ll be celebrating with us." }),
+                    React.createElement(Rsvp, null))),
+            React.createElement("footer", { className: "text-white text-center px-6 py-16", style: { background: "#43111f" } },
+                React.createElement("h2", { className: "script text-5xl" }, "Akhila & Ashin"),
+                React.createElement("div", { className: "my-8" },
+                    React.createElement(Mono, { s: 120 })),
+                React.createElement("p", { className: "tracking-[.3em] text-sm" }, "18 JANUARY 2027"),
+                React.createElement("p", { className: "serif italic text-xl mt-5 opacity-80" }, "\u201CYour presence and blessings would mean the world to us.\u201D"),
+                React.createElement("p", { className: "mt-8 tracking-[.3em] text-xs opacity-60" }, "WITH LOVE"),
+                React.createElement("p", { className: "serif text-2xl" }, "Akhila & Ashin")),
+            React.createElement("a", { className: "fab", "aria-label": "Share on WhatsApp", target: "_blank", rel: "noopener", href: share, style: { bottom: "calc(env(safe-area-inset-bottom,0px) + 90px)", background: "#25d366" } },
+                React.createElement("svg", { width: "28", height: "28", viewBox: "0 0 24 24", fill: "#fff" },
+                    React.createElement("path", { d: "M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.400 0 .5l-.4.600-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.400.100.200.100.700-.100 1.300z" }))),
+            React.createElement("button", { className: "fab", "aria-label": "Toggle music", onClick: m.toggle, style: { bottom: "calc(env(safe-area-inset-bottom,0px) + 20px)", background: "var(--wine)", fontSize: 22 } }, m.on ? "♪" : "🔇")));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App, null));
+</script></body></html>
